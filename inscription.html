@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <script type="text/javascript">
 var _iub = _iub || [];
@@ -11,61 +11,364 @@ _iub.csConfiguration = {"siteId":4250267,"cookiePolicyId":60933753,"lang":"fr","
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LA SEMENCE</title>
-    <link rel="stylesheet" href="inscription.css">
     <link rel="icon" type="image/png" href="image/logo.semence.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #006F3F;
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+        }
+
+        .img {
+            width: 50px;
+            height: 50px;
+            border-radius: 30px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a,
+        .header-btn a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .header-btn a:hover {
+            text-decoration: underline;
+            color: rgb(14, 191, 255);
+        }
+
+        .header-btn {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Main Content */
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .inst {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #006F3F;
+        }
+
+        .description {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .img1 {
+            display: block;
+            margin: 40px auto;
+            width: 100%;
+            max-width: 600px;
+            border-radius: 20px;
+        }
+
+        .ins1 {
+            font-size: 28px;
+            text-align: center;
+            margin: 40px 0 20px;
+            color: #006F3F;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 0 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .form-row input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: sans-serif;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        button {
+            background-color: #006F3F;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #005030;
+        }
+
+        /* Footer */
+        footer {
+            background: #4C4C4C;
+            padding: 60px 30px;
+            color: white;
+        }
+
+        .footer {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            align-items: start;
+        }
+
+        .footer-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .foot {
+            width: 90px;
+            height: 90px;
+            border-radius: 10px;
+        }
+
+        .list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .list a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .list a:hover {
+            color: rgb(84, 84, 255);
+            text-decoration: underline;
+        }
+
+        .logoss {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            justify-items: center;
+        }
+
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-header {
+                padding: 10px 15px;
+            }
+
+            .nav-links,
+            .header-btn {
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+                text-align: center;
+            }
+
+            .main-header {
+                justify-content: center;
+            }
+
+            .inst {
+                font-size: 24px;
+                padding: 0 15px;
+            }
+
+            .description {
+                font-size: 16px;
+                padding: 0 15px;
+            }
+
+            .ins1 {
+                font-size: 22px;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+
+            .form-row input {
+                min-width: 100%;
+            }
+
+            .footer {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .list {
+                align-items: center;
+            }
+
+            .logoss {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .inst {
+                font-size: 20px;
+            }
+
+            .description {
+                font-size: 14px;
+            }
+
+            .ins1 {
+                font-size: 18px;
+            }
+
+            .social-icon {
+                width: 50px;
+                height: 50px;
+            }
+
+            .foot {
+                width: 70px;
+                height: 70px;
+            }
+        }
+    </style>
 </head>
 <body>
-<header class="main-header">
-    <a href="index.html"><img class="img" src="image/logo.semence.png"></a>
-    <div class="nav-links">
-        <a href="index.html">Accueil</a>
-        <a href="service.html">Services</a>
-        <a href="inscription.html">Inscription</a>
-    </div>
-    <div class="header-btn">
-        <a href="apropos.html">About</a>
-        <a href="contact.html">Contact</a>
-    </div>
-</header>
-<p class="inst">Comment vous inscrire</p>
-<p>Pour vous inscrire ou pour inscrire votre enfant ,
-     L'etape a suivre est facile mais vous ne pourrez 
-     pas vous inscrire sur ce site, et donc nous vous 
-     conseillons de cliquez sur le contact pour plus 
-     d'infos  ou nous envoyer un message en dessous.</p>
-     <img class="img1" src="image/téléchargement (3).jpg">
-        <p class="ins1">Envoyer un message</p>
+    <header class="main-header">
+        <a href="index.html"><img class="img" src="image/logo.semence.png" alt="Logo LA SEMENCE"></a>
+        <div class="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="service.html">Services</a>
+            <a href="inscription.html">Inscription</a>
+        </div>
+        <div class="header-btn">
+            <a href="apropos.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </header>
+
+    <div class="content-wrapper">
+        <h1 class="inst">Comment vous inscrire</h1>
+        <p class="description">
+            Pour vous inscrire ou pour inscrire votre enfant, l'étape à suivre est facile mais vous ne pourrez 
+            pas vous inscrire sur ce site, et donc nous vous conseillons de cliquer sur le contact pour plus 
+            d'infos ou nous envoyer un message en dessous.
+        </p>
+        
+        <img class="img1" src="image/téléchargement (3).jpg" alt="Inscription">
+        
+        <h2 class="ins1">Envoyer un message</h2>
+        
         <form action="https://formspree.io/f/xpwjgqez" method="POST" class="contact-form">
-  <div class="form-row">
-    <input type="text" name="name" placeholder="Your Name" required>
-    <input type="email" name="email" placeholder="E-mail Address..." required>
-  </div>
-  
-  <input type="text" name="subject" placeholder="Subject" required>
-  <textarea name="message" placeholder="Message" required></textarea>
-  
-  <button class="sub" type="submit">Send Message</button>
-</form>
-<footer>
-    <div class="footer">
-    <a href="index.html"><img class="foot"  src="image/logo.semence.png"></a>
-    <div class="list">
-        <a href="service.html" class="ser">Services</a>
-        <a href="inscription.html" class="ins">Inscription</a>
-        <a href="contact.html" class="con">Contact</a>
-        <a href="apropos.html" class="abo">A Propos</a>
+            <div class="form-row">
+                <input type="text" name="name" placeholder="Votre Nom" required>
+                <input type="email" name="email" placeholder="Adresse E-mail..." required>
+            </div>
+            <input type="text" name="subject" placeholder="Sujet" required>
+            <textarea name="message" placeholder="Message" required></textarea>
+            <button type="submit">Envoyer le Message</button>
+        </form>
     </div>
-    <div class="logoss">
-   <a href="https://www.youtube.com/@danybeats08" target="_blank"><img class="youts"  src="image/téléchargement.png" ></a>
-    <a href="https://www.facebook.com/profile.php?id=61577464096776" target="_blank"><img class="faces"  src="image/fa.png"></a>
-    <a href="https://www.tiktok.com/@danybeats08" target="_blank"><img class="tiks"  src="image/téléchargement (1).png"></a>
-    <a href="https://www.instagram.com/dany_beats/" target="_blank"><img class="intas"  src="image/téléchargement (4).jpg"></a>
-    <a href="https://x.com/theandrique" target="_blank"><img class="twits"  src="image/téléchargement (2).png"></a>
-    <a href="https://wa.me/50947462529" target="_blank"><img class="whats"  src="image/whatsapp.jpg"></a>
-</div>
-</div>
-</footer>
+
+    <footer>
+        <div class="footer">
+            <div class="footer-logo">
+                <a href="index.html"><img class="foot" src="image/logo.semence.png" alt="Logo"></a>
+            </div>
+            
+            <div class="list">
+                <a href="service.html">Services</a>
+                <a href="inscription.html">Inscription</a>
+                <a href="contact.html">Contact</a>
+                <a href="apropos.html">A Propos</a>
+            </div>
+            
+            <div class="logoss">
+                <a href="https://www.youtube.com/@danybeats08" target="_blank">
+                    <img class="social-icon" src="image/téléchargement.png" alt="YouTube">
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61577464096776" target="_blank">
+                    <img class="social-icon" src="image/fa.png" alt="Facebook">
+                </a>
+                <a href="https://www.tiktok.com/@danybeats08" target="_blank">
+                    <img class="social-icon" src="image/téléchargement (1).png" alt="TikTok">
+                </a>
+                <a href="https://www.instagram.com/dany_beats/" target="_blank">
+                    <img class="social-icon" src="image/téléchargement (4).jpg" alt="Instagram">
+                </a>
+                <a href="https://x.com/theandrique" target="_blank">
+                    <img class="social-icon" src="image/téléchargement (2).png" alt="Twitter">
+                </a>
+                <a href="https://wa.me/50947462529" target="_blank">
+                    <img class="social-icon" src="image/whatsapp.jpg" alt="WhatsApp">
+                </a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
-
-
