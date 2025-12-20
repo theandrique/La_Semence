@@ -1,136 +1,521 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <title>LA SEMENCE</title>
-<meta name="description" content="Presentation de notre ecole">
-<meta name="robots" content="index, follow">
-    <script type="text/javascript">
-var _iub = _iub || [];
-_iub.csConfiguration = {"siteId":4250267,"cookiePolicyId":60933753,"lang":"fr","storage":{"useSiteId":true}};
-</script>
-<script type="text/javascript" src="https://cs.iubenda.com/autoblocking/4250267.js"></script>
-<script type="text/javascript" src="//cdn.iubenda.com/cs/gpp/stub.js"></script>
-<script type="text/javascript" src="//cdn.iubenda.com/cs/iubenda_cs.js" charset="UTF-8" async></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="r_AFW6rHVl5zHzBIDNoBXeQvQsZGwiL5VPY9d8qFzZI" />
+    <meta name="description" content="Presentation de notre ecole">
+    <meta name="robots" content="index, follow">
     <title>LA SEMENCE</title>
-    <link rel="stylesheet" href="home.css">
-    <link rel="icon" type="image/png" href="image/logo.semence.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #006F3F;
+            padding: 15px 30px;
+            flex-wrap: wrap;
+        }
+
+        .img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #fff;
+        }
+
+        .nav-links, .header-btn {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a, .header-btn a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover, .header-btn a:hover {
+            text-decoration: underline;
+            color: rgb(14, 191, 255);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #006F3F 0%, #004d2c 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .hero-logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            background: #fff;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            color: white;
+            text-decoration: none;
+            background: #006F3F;
+            padding: 15px 60px;
+            border-radius: 30px;
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            color: #006F3F;
+            background: white;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .welcome-section p {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .welcome-section h2 {
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgb(239, 239, 239);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #006F3F;
+            margin: 0 auto 15px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            color: #006F3F;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 80px 20px;
+            background: #f9f9f9;
+        }
+
+        .about-title {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 50px;
+            color: #006F3F;
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            background: linear-gradient(135deg, #006F3F 0%, #004d2c 100%);
+            border-radius: 0 200px 200px 0;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        /* Social Media */
+        .social-section {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #006F3F;
+            border: 2px solid #333;
+            transition: transform 0.3s;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* Contact Form */
+        .contact-section {
+            padding: 50px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-section h3 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: sans-serif;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        button {
+            background-color: #006F3F;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #004d2c;
+        }
+
+        /* Footer */
+        .footer {
+            background: #4C4C4C;
+            padding: 60px 20px;
+            color: white;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 40px;
+        }
+
+        .footer-logo {
+            width: 90px;
+            height: 90px;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: rgb(84, 84, 255);
+            text-decoration: underline;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .nav-links, .header-btn {
+                flex-direction: column;
+                width: 100%;
+                gap: 10px;
+            }
+
+            .hero-section {
+                height: 300px;
+            }
+
+            .hero-logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .hero-title {
+                font-size: 1.5rem;
+            }
+
+            .btn {
+                padding: 10px 30px;
+                font-size: 14px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                padding: 30px 15px;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .about-image {
+                height: 250px;
+                border-radius: 10px;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-section {
+                height: 200px;
+            }
+
+            .hero-logo {
+                width: 40px;
+                height: 40px;
+            }
+
+            .hero-title {
+                font-size: 1.2rem;
+            }
+
+            .btn {
+                padding: 8px 20px;
+                font-size: 12px;
+            }
+
+            .about-title {
+                font-size: 20px;
+            }
+
+            .social-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            input, textarea, button {
+                font-size: 14px;
+            }
+        }
+    </style>
 </head>
 <body>
-<header class="main-header">
-    <img class="img" src="image/logo.semence.png">
-    <div class="nav-links">
-        <a href="#">Accueil</a>
-        <a href="service.html">Services</a>
-        <a href="inscription.html">Inscription</a>
-    </div>
-    <div class="header-btn">
-        <a href="apropos.html">About</a>
-        <a href="contact.html">Contact</a>
-    </div>
-</header>
-<img class="imgs" src="image/images.jpg">
-<img class="im1" src="image/logo.semence.png">
-<h1 class="text">LA SEMENCE</h1>
-<a class="btn" href="service.html">Commencer</a>
-<p>WELCOME TO LA SEMENCE</p>
-<h2>Bienvenue pour cette nouvelle année scolaire ! Que cette année soit remplie de découvertes, 
-    d'apprentissages et de<br>
-moments inoubliables. Soyez curieux, travaillez dur et amusez-vous !</h2>
-<div class="tableau1">
-    <img class="i1" src="image/téléchargement.jpg">
-    <h class="gr" >Garantie</h>
-    <h class="un">Une meilleure education <br>pour votre enfants</h>
-</div>
-<div class="tableau2">
-    <img class="i1" src="image/images (1).jpg">
-    <h class="gre" >Fooding</h>
-    <h class="une">De la nourriture de bonne qualité</h>
-</div>
-<div class="tableau3">
-    <img class="i1" src="image/téléchargement (1).jpg">
-    <h class="gree" >Securité</h>
-    <h class="unee">Votre enfant sera en <br>securité avec nous</h>
-</div>
-<div class="tableau4">
-    <img class="i1" src="image/téléchargement (2).jpg">
-    <h class="gres" >Language</h>
-    <h class="unes">Votre enfant aura un <br>language plus developper</h>
-</div>
-<p class="about">A propos de nous</p>
-<img class="rond" src="image/téléchargement (3).jpg">
-<p class="padre">Entourer de genie, notre Ecole offre 
-la meilleur des possiblité pour aider <br>
-votre enfants a reussir.
+    <!-- Header -->
+    <header class="main-header">
+        <div class="img"></div>
+        <nav class="nav-links">
+            <a href="#">Accueil</a>
+            <a href="#services">Services</a>
+            <a href="#inscription">Inscription</a>
+        </nav>
+        <div class="header-btn">
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </header>
 
-En plus nous offrons des foodings <br>de
-qualité pour que votre enfants ne sois
-pas affamer pendant<br> les heures de 
-cours.</p>
-<p class="padres">Entourer de genie, notre Ecole offre 
-la meilleur des possiblité pour aider <br>
-votre enfants a reussir.
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-logo"></div>
+        <h1 class="hero-title">LA SEMENCE</h1>
+        <a class="btn" href="#services">Commencer</a>
+    </section>
 
-En plus nous offrons des foodings <br>de
-qualité pour que votre enfants ne sois
-pas affamer pendant<br> les heures de 
-cours.</p>
-<p class="padrese">Entourer de genie, notre Ecole offre 
-la meilleur des possiblité pour aider <br>
-votre enfants a reussir.
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+        <p>WELCOME TO LA SEMENCE</p>
+        <h2>Bienvenue pour cette nouvelle année scolaire ! Que cette année soit remplie de découvertes, 
+        d'apprentissages et de moments inoubliables. Soyez curieux, travaillez dur et amusez-vous !</h2>
+    </section>
 
-En plus nous offrons des foodings <br>de
-qualité pour que votre enfants ne sois
-pas affamer pendant<br> les heures de 
-cours.</p>
-<p class="padress">Entourer de genie, notre Ecole offre 
-la meilleur des possiblité pour aider <br>
-votre enfants a reussir.
+    <!-- Features Grid -->
+    <section class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon"></div>
+            <h3>Garantie</h3>
+            <p>Une meilleure éducation pour votre enfant</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"></div>
+            <h3>Fooding</h3>
+            <p>De la nourriture de bonne qualité</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"></div>
+            <h3>Sécurité</h3>
+            <p>Votre enfant sera en sécurité avec nous</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"></div>
+            <h3>Language</h3>
+            <p>Votre enfant aura un language plus développé</p>
+        </div>
+    </section>
 
-En plus nous offrons des foodings <br>de
-qualité pour que votre enfants ne sois
-pas affamer pendant<br> les heures de 
-cours.</p>
-<div class="logos">
-    <a href="https://www.youtube.com/@danybeats08" target="_blank"><img class="yout"  src="image/téléchargement.png" ></a>
-    <a href="https://www.facebook.com/profile.php?id=61577464096776" target="_blank"><img class="face"  src="image/fa.png"></a>
-    <a href="https://www.tiktok.com/@danybeats08" target="_blank"><img class="tik"  src="image/téléchargement (1).png"></a>
-    <a href="https://www.instagram.com/dany_beats/" target="_blank"><img class="inta"  src="image/téléchargement (4).jpg"></a>
-    <a href="https://x.com/theandrique" target="_blank"><img class="twit"  src="image/téléchargement (2).png"></a>
-</div>
-<p class="tes">Ecrivez-nous un message</p>
-<form action="https://formspree.io/f/xpwjgqez" method="POST" class="contact-form">
-  <div class="form-row">
-    <input type="text" name="name" placeholder="Your Name" required>
-    <input type="email" name="email" placeholder="E-mail Address..." required>
-  </div>
-  
-  <input type="text" name="subject" placeholder="Subject" required>
-  <textarea name="message" placeholder="Message" required></textarea>
-  
-  <button class="sub" type="submit">Send Message</button>
-</form>
-<footer>
-    <div class="footer">
-    <img class="foot"  src="image/logo.semence.png">
-    <div class="list">
-        <a href="service.html" class="ser">Services</a>
-        <a href="inscription.html" class="ins">Inscription</a>
-        <a href="contact.html" class="con">Contact</a>
-        <a href="apropos.html" class="abo">A Propos</a>
-    </div>
-    <div class="logoss">
-   <a href="https://www.youtube.com/@danybeats08" target="_blank"><img class="youts"  src="image/téléchargement.png" ></a>
-    <a href="https://www.facebook.com/profile.php?id=61577464096776" target="_blank"><img class="faces"  src="image/fa.png"></a>
-    <a href="https://www.tiktok.com/@danybeats08" target="_blank"><img class="tiks"  src="image/téléchargement (1).png"></a>
-    <a href="https://www.instagram.com/dany_beats/" target="_blank"><img class="intas"  src="image/téléchargement (4).jpg"></a>
-    <a href="https://x.com/theandrique" target="_blank"><img class="twits"  src="image/téléchargement (2).png"></a>
-    <a href="https://wa.me/50947462529" target="_blank"><img class="whats"  src="image/whatsapp.jpg"></a>
-</div>
-</div>
-</footer>
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <h2 class="about-title">À propos de nous</h2>
+        <div class="about-content">
+            <div class="about-image"></div>
+            <div class="about-text">
+                <p>Entouré de génie, notre École offre la meilleure des possibilités pour aider votre enfant à réussir.</p>
+                <p>En plus nous offrons des foodings de qualité pour que votre enfant ne soit pas affamé pendant les heures de cours.</p>
+                <p>Notre équipe dévouée s'engage à créer un environnement d'apprentissage stimulant et sécurisé pour tous nos élèves.</p>
+            </div>
+        </div>
+    </section>
 
+    <!-- Social Media -->
+    <section class="social-section">
+        <a href="https://www.youtube.com/@danybeats08" target="_blank"><div class="social-icon"></div></a>
+        <a href="https://www.facebook.com/profile.php?id=61577464096776" target="_blank"><div class="social-icon"></div></a>
+        <a href="https://www.tiktok.com/@danybeats08" target="_blank"><div class="social-icon"></div></a>
+        <a href="https://www.instagram.com/dany_beats/" target="_blank"><div class="social-icon"></div></a>
+        <a href="https://x.com/theandrique" target="_blank"><div class="social-icon"></div></a>
+        <a href="https://wa.me/50947462529" target="_blank"><div class="social-icon"></div></a>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="contact-section" id="contact">
+        <h3>Écrivez-nous un message</h3>
+        <form action="https://formspree.io/f/xpwjgqez" method="POST" class="contact-form">
+            <div class="form-row">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="E-mail Address..." required>
+            </div>
+            <input type="text" name="subject" placeholder="Subject" required>
+            <textarea name="message" placeholder="Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo"></div>
+            <div class="footer-links">
+                <a href="#services">Services</a>
+                <a href="#inscription">Inscription</a>
+                <a href="#contact">Contact</a>
+                <a href="#about">À Propos</a>
+            </div>
+            <div class="footer-social">
+                <a href="https://www.youtube.com/@danybeats08" target="_blank"><div class="social-icon"></div></a>
+                <a href="https://www.facebook.com/profile.php?id=61577464096776" target="_blank"><div class="social-icon"></div></a>
+                <a href="https://www.tiktok.com/@danybeats08" target="_blank"><div class="social-icon"></div></a>
+                <a href="https://www.instagram.com/dany_beats/" target="_blank"><div class="social-icon"></div></a>
+                <a href="https://x.com/theandrique" target="_blank"><div class="social-icon"></div></a>
+                <a href="https://wa.me/50947462529" target="_blank"><div class="social-icon"></div></a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
