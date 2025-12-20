@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <script type="text/javascript">
 var _iub = _iub || [];
@@ -10,51 +10,304 @@ _iub.csConfiguration = {"siteId":4250267,"cookiePolicyId":60933753,"lang":"fr","
 <script type="text/javascript" src="//cdn.iubenda.com/cs/iubenda_cs.js" charset="UTF-8" async></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LA SEMENCE</title>
-    <link rel="stylesheet" href="contact.css">
+    <title>LA SEMENCE - Contact</title>
     <link rel="icon" type="image/png" href="image/logo.semence.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #006F3F;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+        }
+
+        .img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        .nav-links, .header-btn {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a, .header-btn a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .header-btn a:hover {
+            text-decoration: underline;
+            color: rgb(14, 191, 255);
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .not {
+            text-align: center;
+            font-size: clamp(24px, 5vw, 30px);
+            margin: 50px 20px 30px;
+        }
+
+        .call {
+            width: 100%;
+            max-width: 1260px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .para, .para1 {
+            font-size: clamp(16px, 3vw, 20px);
+            text-align: center;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 800px;
+        }
+
+        .para1 {
+            font-size: clamp(14px, 2.5vw, 16px);
+            margin-bottom: 50px;
+        }
+
+        /* Contact Links */
+        .links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .whatsapp, .gmail {
+            width: clamp(50px, 10vw, 90px);
+            height: clamp(50px, 10vw, 90px);
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp:hover, .gmail:hover {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        .footer {
+            background: #4C4C4C;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .footer-logo {
+            text-align: center;
+        }
+
+        .foot {
+            width: 90px;
+            height: 90px;
+        }
+
+        .list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .list a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .list a:hover {
+            color: rgb(84, 84, 255);
+            text-decoration: underline;
+        }
+
+        /* Social Media Icons */
+        .logoss {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            justify-items: center;
+        }
+
+        .logoss img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .logoss img:hover {
+            transform: scale(1.15);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-header {
+                padding: 10px 15px;
+            }
+
+            .nav-links, .header-btn {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+                padding: 10px 0;
+            }
+
+            .nav-links.active, .header-btn.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .links {
+                gap: 30px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .logoss {
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 300px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .not {
+                margin: 30px 10px 20px;
+            }
+
+            .logoss {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
 </head>
 <body>
 <header class="main-header">
-    <a href="index.html"><img class="img" src="image/logo.semence.png"></a>
-    <div class="nav-links">
+    <a href="index.html"><img class="img" src="image/logo.semence.png" alt="LA SEMENCE Logo"></a>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <div class="nav-links" id="navLinks">
         <a href="index.html">Accueil</a>
         <a href="service.html">Services</a>
         <a href="inscription.html">Inscription</a>
     </div>
-    <div class="header-btn">
+    <div class="header-btn" id="headerBtn">
         <a href="apropos.html">About</a>
         <a href="contact.html">Contact</a>
     </div>
 </header>
-<p class="not">Nous contacter</p>
-<img class="call" src="image/téléchargement (5).jpg" alt="Contact Image">
-<p class="para">Pour toute demande d'information, n'hésitez pas à nous contacter via le formulaire ci-dessous.</p>
-<div class="links">
-    <a href="https://wa.me/50947462529"><img class="whatsapp" src="image/whatsapp.jpg" target="_blank"></a>
-    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=theandrique.louisjuste@gmail.com"><img class="gmail" src="image/téléchargement (3).png" target="_blank"></a>
-</div>
-<p class="para1">NB: Nous nous engageons à répondre à toutes les demandes dans les plus brefs délais.</p>
-<footer>
-    <div class="footer">
-    <a href="index.html"><img class="foot"  src="image/logo.semence.png"></a>
-    <div class="list">
-        <a href="service.html" class="ser">Services</a>
-        <a href="inscription.html" class="ins">Inscription</a>
-        <a href="contact.html" class="con">Contact</a>
-        <a href="apropos.html" class="abo">A Propos</a>
+
+<main>
+    <h1 class="not">Nous contacter</h1>
+    <img class="call" src="image/téléchargement (5).jpg" alt="Contact Image">
+    <p class="para">Pour toute demande d'information, n'hésitez pas à nous contacter via le formulaire ci-dessous.</p>
+    
+    <div class="links">
+        <a href="https://wa.me/50947462529" target="_blank">
+            <img class="whatsapp" src="image/whatsapp.jpg" alt="WhatsApp">
+        </a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=theandrique.louisjuste@gmail.com" target="_blank">
+            <img class="gmail" src="image/téléchargement (3).png" alt="Gmail">
+        </a>
     </div>
-    <div class="logoss">
-   <a href="https://www.youtube.com/@danybeats08" target="_blank"><img class="youts"  src="image/téléchargement.png" ></a>
-    <a href="https://www.facebook.com/profile.php?id=61577464096776" target="_blank"><img class="faces"  src="image/fa.png"></a>
-    <a href="https://www.tiktok.com/@danybeats08" target="_blank"><img class="tiks"  src="image/téléchargement (1).png"></a>
-    <a href="https://www.instagram.com/dany_beats/" target="_blank"><img class="intas"  src="image/téléchargement (4).jpg"></a>
-    <a href="https://x.com/theandrique" target="_blank"><img class="twits"  src="image/téléchargement (2).png"></a>
-    <a href="https://wa.me/50947462529" target="_blank"><img class="whats"  src="image/whatsapp.jpg"></a>
-</div>
-</div>
+    
+    <p class="para1">NB: Nous nous engageons à répondre à toutes les demandes dans les plus brefs délais.</p>
+</main>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-logo">
+            <a href="index.html"><img class="foot" src="image/logo.semence.png" alt="LA SEMENCE Logo"></a>
+        </div>
+        
+        <div class="list">
+            <a href="service.html">Services</a>
+            <a href="inscription.html">Inscription</a>
+            <a href="contact.html">Contact</a>
+            <a href="apropos.html">À Propos</a>
+        </div>
+        
+        <div class="logoss">
+            <a href="https://www.youtube.com/@danybeats08" target="_blank">
+                <img src="image/téléchargement.png" alt="YouTube">
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61577464096776" target="_blank">
+                <img src="image/fa.png" alt="Facebook">
+            </a>
+            <a href="https://www.tiktok.com/@danybeats08" target="_blank">
+                <img src="image/téléchargement (1).png" alt="TikTok">
+            </a>
+            <a href="https://www.instagram.com/dany_beats/" target="_blank">
+                <img src="image/téléchargement (4).jpg" alt="Instagram">
+            </a>
+            <a href="https://x.com/theandrique" target="_blank">
+                <img src="image/téléchargement (2).png" alt="Twitter">
+            </a>
+            <a href="https://wa.me/50947462529" target="_blank">
+                <img src="image/whatsapp.jpg" alt="WhatsApp">
+            </a>
+        </div>
+    </div>
 </footer>
+
+<script>
+    function toggleMenu() {
+        const navLinks = document.getElementById('navLinks');
+        const headerBtn = document.getElementById('headerBtn');
+        navLinks.classList.toggle('active');
+        headerBtn.classList.toggle('active');
+    }
+</script>
 </body>
 </html>
-
-
